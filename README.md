@@ -13,23 +13,25 @@ A name and an email say nothing about seniority, employer, company size or compa
 
 ## How it works
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-    A[Contact record] --> B["RapidAPI<br/>Professional Network<br/>Data<br/>shared token bucket,<br/>300 req/min"]
-    B --> C["Pick current role<br/>pin > email ><br/>incumbent > real job"]
-    C --> D["Map profile<br/>seniority, tenure,<br/>history"]
-    D --> E[Company record + map]
-    E --> F{Cached verdict?}
-    F -- no --> G["Claude Haiku batch:<br/>industry +<br/>business model +<br/>B2B/B2C"]
-    G --> H[("Postgres in<br/>production<br/>SQLite here")]
-    F -- yes --> I[Enriched contact]
+    A["Contact"] --> B["Get LinkedIn<br/>profile<br/>(RapidAPI)"]
+    B --> C["Pick the<br/>real current<br/>job"]
+    C --> D["Read title,<br/>seniority +<br/>history"]
+    D --> E["Find the<br/>company"]
+    E --> F{"Already<br/>classified?"}
+    F -->|"no"| G["Classify the<br/>company<br/>(Claude)"]
+    G --> H[("Save the<br/>verdict")]
+    F -->|"yes"| I["Enriched<br/>contact"]
     G --> I
-    D --> J[Change detection<br/>stored data only] --> I
+    D --> J["Spot job<br/>changes"] --> I
 ```
-1. Profiles come from the RapidAPI Professional Network Data API (profile by URL, company by username, company by domain), fetched in a thread pool. Each call takes a token from one bucket shared by all threads.
-2. Among present roles, the picker applies ordered rules and records **why** it chose that role.
-3. The company is found by its company page, or by the email domain only if the names agree (a stale domain must not attach an old employer to a new job).
-4. Claude Haiku classifies each company once per prompt version, from its description; verdicts are cached (Supabase Postgres in production, SQLite in this repo). No description and no domain means no model call and an honest "other".
-5. Change detection compares the role start date, the role held at the last interaction, and the email stack. The email domain alone only flags the address as stale.
+1. **Get LinkedIn profile (RapidAPI).** Profiles and company pages come from RapidAPI, several at a time. Every lookup waits its turn under one shared limit of 300 a minute.
+2. **Pick the real current job.** Among the roles with no end date, ordered rules choose one and record **why** it was chosen.
+3. **Read title, seniority + history.** The chosen role becomes clean fields: title, seniority, start date, time at the company, past jobs with dates.
+4. **Find the company.** By its LinkedIn company page, or by the email address's domain only if the names agree (an old email domain must not attach a former employer to a new job).
+5. **Already classified? / Classify the company (Claude).** Claude sorts each company once, from its description, into an industry, a business model and B2B or B2C. The verdict is saved, so the next contact at that company needs no new call. No description and no website means no call and an honest "other".
+6. **Spot job changes.** Compares the role's start date, the role held at the last conversation, and the email addresses on file. An old email domain alone only marks the address as out of date.
 
 More in [docs/architecture.md](docs/architecture.md).
 

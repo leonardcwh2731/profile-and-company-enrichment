@@ -14,13 +14,13 @@ A name and an email say nothing about seniority, employer, company size or compa
 ## How it works
 ```mermaid
 flowchart LR
-    A[Contact record] --> B[RapidAPI Professional Network Data<br/>shared token bucket, 300 req/min]
-    B --> C[Pick current role<br/>pin > email > incumbent > real job]
-    C --> D[Map profile<br/>seniority, tenure, history]
+    A[Contact record] --> B["RapidAPI<br/>Professional Network<br/>Data<br/>shared token bucket,<br/>300 req/min"]
+    B --> C["Pick current role<br/>pin > email ><br/>incumbent > real job"]
+    C --> D["Map profile<br/>seniority, tenure,<br/>history"]
     D --> E[Company record + map]
     E --> F{Cached verdict?}
-    F -- no --> G[Claude Haiku batch: industry +<br/>business model + B2B/B2C]
-    G --> H[(Postgres in production<br/>SQLite here)]
+    F -- no --> G["Claude Haiku batch:<br/>industry +<br/>business model +<br/>B2B/B2C"]
+    G --> H[("Postgres in<br/>production<br/>SQLite here")]
     F -- yes --> I[Enriched contact]
     G --> I
     D --> J[Change detection<br/>stored data only] --> I

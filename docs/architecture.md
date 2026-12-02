@@ -2,18 +2,18 @@
 
 ```mermaid
 flowchart LR
-    A[Contact record<br/>name, email, profile URL,<br/>last interaction, last-touch role] --> B[RapidAPI Professional Network Data<br/>token bucket shared by all threads, 300 req/min]
+    A["Contact record<br/>name, email, profile<br/>URL,<br/>last interaction,<br/>last-touch role"] --> B["RapidAPI<br/>Professional Network<br/>Data<br/>token bucket shared<br/>by all threads, 300<br/>req/min"]
     B --> C[Profile record]
-    C --> D[Pick current role<br/>pin > email domain > incumbent > real job]
-    D --> E[Map profile<br/>title, seniority, tenure,<br/>past positions, headshot]
-    E --> F[Company record<br/>by company page, or by<br/>email domain if names agree]
-    F --> G[Map company<br/>domain, staff count, HQ]
+    C --> D["Pick current role<br/>pin > email domain ><br/>incumbent > real job"]
+    D --> E["Map profile<br/>title, seniority,<br/>tenure,<br/>past positions,<br/>headshot"]
+    E --> F["Company record<br/>by company page, or<br/>by<br/>email domain if<br/>names agree"]
+    F --> G["Map company<br/>domain, staff count,<br/>HQ"]
     G --> H{Verdict in cache?}
     H -- yes --> J[Company verdict]
-    H -- no --> I[Claude Haiku batch classification<br/>industry + business model + B2B/B2C]
-    I --> K[(Verdict cache<br/>Supabase Postgres in prod, SQLite here)]
+    H -- no --> I["Claude Haiku batch<br/>classification<br/>industry + business<br/>model + B2B/B2C"]
+    I --> K[("Verdict cache<br/>Supabase Postgres in<br/>prod, SQLite here")]
     I --> J
-    E --> L[Change detection<br/>stored data only, no API calls]
+    E --> L["Change detection<br/>stored data only, no<br/>API calls"]
     J --> M[Enriched contact]
     L --> M
 ```

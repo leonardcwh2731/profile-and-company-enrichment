@@ -11,8 +11,14 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import List, Optional
 
-from profile_enrichment.text import company_label, email_domain, is_free_mail, norm, norm_title
-from profile_enrichment.text import ym_to_date
+from profile_enrichment.text import (
+    company_label,
+    email_domain,
+    is_free_mail,
+    norm,
+    norm_title,
+    ym_to_date,
+)
 
 SIDE_EMPLOYMENT_TYPES = frozenset({"self-employed", "freelance", "part-time", "volunteer"})
 REAL_JOB_EMPLOYMENT_TYPE = "full-time"

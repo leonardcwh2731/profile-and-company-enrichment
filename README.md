@@ -1,5 +1,5 @@
 # Profile and Company Enrichment: a clean current role, a classified company, and job-change signals that never congratulate an old role
-> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
+> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/veraops).
 
 ## The problem
 A name and an email say nothing about seniority, employer, company size or company type, so you cannot decide who is worth a reconnect. Profile data is messy: several "current" roles, side projects, freelance gigs and board seats. Worst, "job change" often gets claimed from a stale email domain instead of a real role start date, which leads to embarrassing "congrats on the new role" emails to people who have held the role for years.

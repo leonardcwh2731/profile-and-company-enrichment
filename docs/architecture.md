@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-    A[Contact record<br/>name, email, profile URL,<br/>last interaction, last-touch role] --> B[Rate-limited provider<br/>token bucket, shared by all threads]
+    A[Contact record<br/>name, email, profile URL,<br/>last interaction, last-touch role] --> B[RapidAPI Professional Network Data<br/>token bucket shared by all threads, 300 req/min]
     B --> C[Profile record]
     C --> D[Pick current role<br/>pin > email domain > incumbent > real job]
     D --> E[Map profile<br/>title, seniority, tenure,<br/>past positions, headshot]
@@ -10,8 +10,8 @@ flowchart LR
     F --> G[Map company<br/>domain, staff count, HQ]
     G --> H{Verdict in cache?}
     H -- yes --> J[Company verdict]
-    H -- no --> I[Batch LLM classification<br/>industry + business model + B2B/B2C]
-    I --> K[(SQLite cache)]
+    H -- no --> I[Claude Haiku batch classification<br/>industry + business model + B2B/B2C]
+    I --> K[(Verdict cache<br/>Supabase Postgres in prod, SQLite here)]
     I --> J
     E --> L[Change detection<br/>stored data only, no API calls]
     J --> M[Enriched contact]
@@ -22,9 +22,10 @@ flowchart LR
 
 1. **Fetch.** Profile records are fetched in a thread pool. Every call goes through
    `RateLimitedProvider`, which takes a token from one `TokenBucket` shared by all threads
-   (example: 300 requests per minute). The mock `FixtureProvider` serves the synthetic
-   records in `data/sample/`; `HttpProfileProvider` is the real adapter and reads its key
-   from environment variables.
+   (the account's 300 requests per minute). `adapters/rapidapi_linkedin.py` calls the
+   RapidAPI Professional Network Data API (profile by URL, company by username, company
+   by domain; every request is billed, found or not) with `RAPIDAPI_KEY` from env. The
+   default `adapters/mock.FixtureProvider` serves the synthetic records in `data/sample/`.
 2. **Pick the current role** (`roles.pick_current_role`). Only roles with no end date are
    "present". Precedence: operator pin, then a work-email domain that names the company,
    then the company we already store (unless it is a weak role and a real full-time job
@@ -36,8 +37,9 @@ flowchart LR
    If there is none, by the work email's domain, but only when the company found has the
    same name as the role's company. A stale email domain would otherwise attach the
    person's old employer to their new job.
-5. **Classify the company** (`company.CompanyClassifier`). One verdict per company,
-   batched, cached in SQLite and keyed by domain and prompt version. Two separate axes
+5. **Classify the company** (`company.CompanyClassifier`, Claude Haiku via
+   `adapters/anthropic_claude.py`; mock by default). One verdict per company,
+   batched, cached (Supabase Postgres in production, SQLite here) and keyed by domain and prompt version. Two separate axes
    (industry and business model) plus B2B/B2C. Companies with no description and no domain
    are not sent to the model.
 6. **Detect change** (`change_detection.detect_change`). No API calls. It compares stored

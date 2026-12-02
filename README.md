@@ -9,26 +9,26 @@ A name and an email say nothing about seniority, employer, company size or compa
 - **Maps** the profile into clean fields: title, seniority rung, role start, company tenure, past positions with dates, headshot.
 - **Enriches** the company (domain, staff count, HQ) and **classifies** it once, cached, on two separate axes: industry (the market) and business model (Agency, DTC brand, Marketplace, SaaS, Services firm...), plus B2B/B2C.
 - **Detects** moves from stored data only and names them honestly: a dated move in the last 183 days is a "Job change" / "Promotion" / "New role"; an older move after the last conversation is "Moved since you spoke", never news.
-- **Throttles** every API call through one token bucket shared by all worker threads (example: 300 requests/minute).
+- **Throttles** every RapidAPI call through one token bucket shared by all worker threads, set to the account's 300 requests/minute.
 
 ## How it works
 ```mermaid
 flowchart LR
-    A[Contact record] --> B[Rate-limited provider<br/>shared token bucket]
+    A[Contact record] --> B[RapidAPI Professional Network Data<br/>shared token bucket, 300 req/min]
     B --> C[Pick current role<br/>pin > email > incumbent > real job]
     C --> D[Map profile<br/>seniority, tenure, history]
     D --> E[Company record + map]
     E --> F{Cached verdict?}
-    F -- no --> G[Batch LLM: industry +<br/>business model + B2B/B2C]
-    G --> H[(SQLite cache)]
+    F -- no --> G[Claude Haiku batch: industry +<br/>business model + B2B/B2C]
+    G --> H[(Postgres in production<br/>SQLite here)]
     F -- yes --> I[Enriched contact]
     G --> I
     D --> J[Change detection<br/>stored data only] --> I
 ```
-1. Profiles are fetched in a thread pool; each call takes a token from one shared bucket.
+1. Profiles come from the RapidAPI Professional Network Data API (profile by URL, company by username, company by domain), fetched in a thread pool. Each call takes a token from one bucket shared by all threads.
 2. Among present roles, the picker applies ordered rules and records **why** it chose that role.
 3. The company is found by its company page, or by the email domain only if the names agree (a stale domain must not attach an old employer to a new job).
-4. Each company is classified once per prompt version. No description and no domain means no model call and an honest "other".
+4. Claude Haiku classifies each company once per prompt version, from its description; verdicts are cached (Supabase Postgres in production, SQLite in this repo). No description and no domain means no model call and an honest "other".
 5. Change detection compares the role start date, the role held at the last interaction, and the email stack. The email domain alone only flags the address as stale.
 
 More in [docs/architecture.md](docs/architecture.md).
@@ -51,7 +51,7 @@ Enriching 12 synthetic contacts (today = 2026-11-30)
 c01  Diane Grant  (Freelance side project listed first)
     Role     Head of Production @ Acme Studio  [Head]  since 2021-03, 5y 8m at company
     Picked   skipped side roles; longest-held real role  (also present: Ceramicist @ Kiln & Clay)
-    Company  acme-studio.example.com · 45 staff (11-50) · Media & entertainment | Services firm | B2B  [llm]
+    Company  acme-studio.example.com · 45 staff (11-50) · Media, film & entertainment | Services firm | B2B  [llm]
     Change   Moved since you spoke: Joined Acme Studio (2021-03)  [moved_since_last_contact, basis: role_start_after_last_contact]  congratulate? no
 
 c05  Jeremy Hernandez  (COO since 2022, old email domain on file)
@@ -63,13 +63,13 @@ c05  Jeremy Hernandez  (COO since 2022, old email domain on file)
 c06  Jennifer Young  (Joined a new company two months ago)
     Role     Head of Growth @ Harbor Market  [Head]  since 2026-09, 2m at company
     Picked   only present role
-    Company  harbor-market.example.com · 90 staff (51-200) · Technology | Marketplace | B2C  [llm]
+    Company  harbor-market.example.com · 90 staff (51-200) · Technology | Marketplace / platform | B2C  [llm]
     Change   Job change: Joined Harbor Market (2026-09)  [recent_job_change, basis: role_start_date]  congratulate? yes
 
 c09  Taylor Collins  (Undated role; title changed since last contact)
     Role     Executive Producer @ Acme Studio  [IC]  start date unknown, tenure unknown
     Picked   only present role
-    Company  acme-studio.example.com · 45 staff (11-50) · Media & entertainment | Services firm | B2B  [llm]
+    Company  acme-studio.example.com · 45 staff (11-50) · Media, film & entertainment | Services firm | B2B  [llm]
     Change   Promoted since you spoke: Promoted to Executive Producer at Acme Studio  [promoted_since_last_contact, basis: snapshot]  congratulate? no
 
 c11  Barbara Mcintyre  (Principal at a firm with no public description)
@@ -87,7 +87,7 @@ Summary (demo output)
   LLM calls, first pass          1
   LLM calls, second pass         0  (cache hits: 7)
 ```
-Tests: `pip install -e ".[dev]" && pytest -q`. The demo and tests use a mock profile provider and a mock LLM; set `ANTHROPIC_API_KEY` (and install `anthropic`) to classify with a real model.
+Tests: `pip install -e ".[dev]" && pytest -q`. The demo and tests use mock adapters (no network, no keys). Real adapters: `adapters/rapidapi_linkedin.py` (set `RAPIDAPI_KEY`) and `adapters/anthropic_claude.py` (set `ANTHROPIC_API_KEY`, install `anthropic`).
 
 ## Design decisions
 - **The role start date decides a job change, not the email domain.** A missed undated move costs less than congratulating someone on a five-year-old role. [More](docs/decisions.md#1-the-role-start-date-decides-a-job-change-not-the-email-domain)
@@ -100,4 +100,4 @@ Tests: `pip install -e ".[dev]" && pytest -q`. The demo and tests use a mock pro
 - Move the token bucket to a shared store so several worker processes can share one plan limit.
 
 ## Stack
-Python 3.9+, standard library only at runtime (sqlite3, threading, urllib). Pytest, Ruff, Faker for fixtures. Optional Anthropic SDK for live classification. Mocked LinkedIn-style profile/company API.
+Python 3.9+ (standard library only at runtime: sqlite3, threading, urllib). RapidAPI Professional Network Data API for LinkedIn profile and company data. Claude Haiku (Anthropic API) for company type, industry and business model. Supabase Postgres in production; SQLite here. Pytest, Ruff, Faker for fixtures.

@@ -2,7 +2,7 @@
 
 ## 1. The role start date decides a job change, not the email domain
 **Choice.** "Job change" is claimed only when the current role started within 183 days
-(example value). An email domain that differs from the current company only flags the
+(the production value). An email domain that differs from the current company only flags the
 address as stale, so the email step can refresh it.
 **Why.** A different domain usually means the address on file is old. Treating it as news
 produced "congrats on the new role" for someone who had held the role for years.

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+from profile_enrichment.adapters.mock import MockLLM
 from profile_enrichment.company import (
     CompanyClassifier,
     CompanyProfile,
@@ -9,7 +10,7 @@ from profile_enrichment.company import (
     map_company,
     sanitize_domain,
 )
-from profile_enrichment.llm import MockLLM, extract_json_object
+from profile_enrichment.llm import extract_json_object
 
 
 def co(name, desc=None, domain=None, industry=None):

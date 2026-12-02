@@ -18,7 +18,7 @@ from typing import List, Optional
 
 from profile_enrichment.text import email_domain, is_free_mail, norm, parse_date
 
-RECENT_DAYS = 183  # example value: about six months
+RECENT_DAYS = 183  # production value: about six months
 
 RECENT_TYPE = {"job_change": "recent_job_change", "promotion": "recent_promotion",
                "new_role": "recent_new_role"}

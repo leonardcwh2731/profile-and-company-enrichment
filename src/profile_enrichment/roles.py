@@ -20,10 +20,11 @@ from profile_enrichment.text import (
     ym_to_date,
 )
 
+# Production value: these employment types mark a side venture, not the job.
 SIDE_EMPLOYMENT_TYPES = frozenset({"self-employed", "freelance", "part-time", "volunteer"})
 REAL_JOB_EMPLOYMENT_TYPE = "full-time"
 
-# Titles that describe a seat, not a job. Matched as whole words.
+# Titles that describe a seat, not a job. Matched as whole words. Added for this repo.
 _SIDE_TITLE_RX = re.compile(
     r"\b(advisor|adviser|advisory|board (member|director|of directors)|"
     r"board|investor|angel|mentor|volunteer|trustee)\b",

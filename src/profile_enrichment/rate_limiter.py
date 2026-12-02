@@ -15,7 +15,7 @@ class TokenBucket:
 
     def __init__(
         self,
-        rate: int = 300,  # example value: a 300 requests/minute plan
+        rate: int = 300,  # production value: the account limit is 300 requests/minute
         period: float = 60.0,
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,

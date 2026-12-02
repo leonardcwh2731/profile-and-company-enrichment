@@ -4,8 +4,8 @@ Classification gives each company TWO separate verdicts plus an audience:
   * industry        - the market it is in (Technology, Consumer goods, ...)
   * business model  - how it sells and gets paid (Agency, DTC brand, SaaS, ...)
   * audience        - B2B or B2C
-An ad agency is industry "Advertising & marketing" + model "Agency"; a skincare brand is
-industry "Consumer goods" + model "Direct-to-consumer". Mixing the two axes into one
+An ad agency is industry "Advertising, marketing & PR" + model "Agency"; a skincare brand is
+industry "Fashion, apparel & beauty" + model "Direct-to-consumer". Mixing the two axes into one
 list makes filters useless ("Agency" is not a market, "Dental" is not a model).
 """
 from __future__ import annotations
@@ -18,33 +18,44 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from profile_enrichment.llm import LLM, extract_json_object
 from profile_enrichment.text import clean_domain, is_free_mail, norm
 
-# Example taxonomy, simplified.
+# Production taxonomy, lightly trimmed. The two lists share no value on purpose.
 INDUSTRIES: Dict[str, str] = {
-    "advertising_marketing": "Advertising & marketing",
-    "media_entertainment": "Media & entertainment",
-    "technology": "Technology",
-    "consumer_goods": "Consumer goods",
-    "financial_services": "Financial services",
+    "advertising_marketing": "Advertising, marketing & PR",
+    "media_entertainment": "Media, film & entertainment",
+    "software_tech": "Technology",
+    "financial_services": "Banking, finance & insurance",
+    "retail_ecommerce": "Retail",
+    "consumer_goods": "Consumer products & CPG",
+    "food_beverage": "Food & beverage",
+    "fashion_beauty": "Fashion, apparel & beauty",
     "health_medical": "Health & medical",
+    "real_estate_construction": "Real estate & construction",
+    "education": "Education",
+    "nonprofit": "Non-profit & foundations",
+    "professional_services": "Business & professional services",
+    "legal": "Legal",
+    "hospitality_travel": "Hospitality, travel & events",
     "manufacturing_industrial": "Manufacturing & industrial",
-    "professional_services": "Professional services",
-    "nonprofit": "Non-profit",
+    "transport_automotive": "Automotive, transport & logistics",
+    "energy_environment": "Energy, climate & environment",
     "other": "Other / unknown",
 }
 BUSINESS_MODELS: Dict[str, str] = {
     "agency": "Agency",
-    "dtc": "Direct-to-consumer brand",
-    "marketplace": "Marketplace",
+    "dtc": "Direct-to-consumer",
+    "marketplace": "Marketplace / platform",
+    "local_business": "Local business & practice",
+    "government": "Government",
+    "software": "Software business",
     "saas": "SaaS",
-    "services_firm": "Services firm",
-    "local_business": "Local business / practice",
     "manufacturer": "Manufacturer / wholesale",
+    "services_firm": "Services firm",
     "institution": "Large institution",
     "other": "Other / unknown",
 }
 AUDIENCES = ("B2B", "B2C")
 
-# Example size bands for display and filtering.
+# Example size bands for display and filtering (invented for this repo).
 _STAFF_BANDS: Tuple[Tuple[int, str], ...] = (
     (10, "1-10"), (50, "11-50"), (200, "51-200"), (1000, "201-1,000"),
     (5000, "1,001-5,000"),

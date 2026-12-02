@@ -3,8 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from profile_enrichment import CompanyClassifier, Enricher, TokenBucket
-from profile_enrichment.llm import MockLLM
-from profile_enrichment.providers import FixtureProvider, RateLimitedProvider
+from profile_enrichment.adapters.mock import FixtureProvider, MockLLM
+from profile_enrichment.providers import RateLimitedProvider
 
 SAMPLE = Path(__file__).resolve().parents[1] / "data" / "sample"
 

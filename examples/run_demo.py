@@ -8,10 +8,10 @@ from datetime import date
 from pathlib import Path
 
 from profile_enrichment import CompanyClassifier, Enricher, TokenBucket, move_label
+from profile_enrichment.adapters.mock import FixtureProvider, MockLLM
 from profile_enrichment.company import VerdictCache
-from profile_enrichment.llm import MockLLM
 from profile_enrichment.pipeline import EnrichedContact
-from profile_enrichment.providers import FixtureProvider, RateLimitedProvider
+from profile_enrichment.providers import RateLimitedProvider
 
 SAMPLE = Path(__file__).resolve().parents[1] / "data" / "sample"
 TODAY = date(2026, 11, 30)  # fixed so the output is stable
@@ -64,7 +64,8 @@ def main() -> None:
 
     records = json.loads((SAMPLE / "contacts.json").read_text())
     fixtures = FixtureProvider.from_dir(SAMPLE)
-    bucket = TokenBucket(rate=300, period=60.0)  # example value: 300 requests/minute
+    # production value: the account's limit is 300 requests/minute
+    bucket = TokenBucket(rate=300, period=60.0)
     provider = RateLimitedProvider(fixtures, bucket)
     llm = MockLLM()
     classifier = CompanyClassifier(llm, VerdictCache(":memory:"))

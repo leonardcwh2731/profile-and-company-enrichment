@@ -1,7 +1,7 @@
 # Architecture
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
     A["Contact<br/>record"] --> B["Get LinkedIn<br/>profile<br/>(RapidAPI)"]
     B --> D["Pick the<br/>real current<br/>job"]

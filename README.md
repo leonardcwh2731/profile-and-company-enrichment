@@ -13,7 +13,7 @@ A name and an email say nothing about seniority, employer, company size or compa
 
 ## How it works
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
     A["Contact"] --> B["Get LinkedIn<br/>profile<br/>(RapidAPI)"]
     B --> C["Pick the<br/>real current<br/>job"]

@@ -7,11 +7,15 @@ from datetime import date
 from typing import Dict, List, Optional
 
 from profile_enrichment.change_detection import ChangeResult, StoredContact, detect_change
-from profile_enrichment.company import CompanyClassifier, CompanyProfile, CompanyVerdict
-from profile_enrichment.company import map_company
+from profile_enrichment.company import (
+    CompanyClassifier,
+    CompanyProfile,
+    CompanyVerdict,
+    map_company,
+)
 from profile_enrichment.profile_mapping import MappedProfile, map_profile
 from profile_enrichment.providers import ProfileProvider
-from profile_enrichment.text import company_label, email_domain, is_free_mail, norm, parse_date
+from profile_enrichment.text import email_domain, is_free_mail, norm, parse_date
 
 
 @dataclass
@@ -45,8 +49,8 @@ class Enricher:
         found = self.provider.get_company_by_domain(host)
         # Only trust a domain lookup that names the same company: a stale email domain
         # would otherwise attach the person's OLD employer to their new role.
-        label = norm(company_label(host))
-        if found and label and label in norm(found.get("name")):
+        found_n, role_n = norm((found or {}).get("name")), norm(profile.company_name)
+        if found_n and role_n and (found_n in role_n or role_n in found_n):
             return found
         return None
 

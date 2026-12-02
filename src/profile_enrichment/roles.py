@@ -20,7 +20,8 @@ from profile_enrichment.text import (
     ym_to_date,
 )
 
-# Production value: these employment types mark a side venture, not the job.
+# These employment types mark a side venture, not the job. Production uses the first three;
+# "volunteer" is added for this repo.
 SIDE_EMPLOYMENT_TYPES = frozenset({"self-employed", "freelance", "part-time", "volunteer"})
 REAL_JOB_EMPLOYMENT_TYPE = "full-time"
 

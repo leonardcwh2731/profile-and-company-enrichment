@@ -29,20 +29,26 @@ flowchart LR
 2. **Pick the real current job** (`roles.pick_current_role`). Only roles with no end date are
    "present". Precedence: operator pin, then a work-email domain that names the company,
    then the company we already store (unless it is a weak role and a real full-time job
-   exists), then the longest-held role that is not a side role and has a real company page.
+   exists), then the longest-held role that is not a side role. The demo also prefers a
+   role with a real company page at that last step, and treats volunteer, board, advisor
+   and investor titles as side roles; production decides side roles by employment type
+   only (freelance, self-employed, part-time).
 3. **Read title, seniority + history** (`profile_mapping.map_profile`). Title, seniority rung, role start,
    company join date (earliest open role at that company), tenure in months, past positions
    with dates, other present roles, headshot URL, location.
 4. **Find the company, note size, website + HQ** (`company.map_company`). Looked up by the role's company page.
    If there is none, by the work email's domain, but only when the company found has the
    same name as the role's company. A stale email domain would otherwise attach the
-   person's old employer to their new job.
+   person's old employer to their new job. (Production does not use the email domain here:
+   when the company page gives no website, it searches Google for the company's domain.)
 5. **Already classified? / Classify the company** (`company.CompanyClassifier`, Claude Haiku via
    `adapters/anthropic_claude.py`; mock by default). One verdict per company,
-   batched, cached (Supabase Postgres in production, SQLite here) and keyed by domain and prompt version. Two separate axes
+   batched, cached in SQLite and keyed by domain and prompt version. Two separate axes
    (industry and business model) plus B2B/B2C. Companies with no description and no domain
-   are not sent to the model.
-6. **Spot job changes, no lookups** (`change_detection.detect_change`). No API calls. It compares stored
+   are not sent to the model. In production the industry and business-model verdict is
+   saved on each contact at that company in Supabase Postgres (later runs skip classified
+   companies), and B2B/B2C is a separate call made during enrichment.
+6. **Spot job changes, no lookups** (`change_detection.detect_change`). Runs at the end of onboarding. No API calls. It compares stored
    columns: the current role's start date, the role held at the last interaction, the last
    interaction date, and the email stack. Output: one of six signal types, or none, plus a
    stale-email flag for the email refresh step.

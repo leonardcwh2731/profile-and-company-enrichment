@@ -5,9 +5,9 @@
 A name and an email say nothing about seniority, employer, company size or company type, so you cannot decide who is worth a reconnect. Profile data is messy: several "current" roles, side projects, freelance gigs and board seats. Worst, "job change" often gets claimed from a stale email domain instead of a real role start date, which leads to embarrassing "congrats on the new role" emails to people who have held the role for years.
 
 ## What this does
-- **Picks** the real current role among several present roles: skips side projects, board and advisor seats, prefers a real company page, honours a work-email domain match, and lets an operator pin win.
+- **Picks** the real current role among several present roles: lets an operator pin win, honours a work-email domain match, keeps the employer already on file unless a freelancer has stepped up to a full-time job, and otherwise skips side projects (freelance, self-employed, part-time) for the longest-held role.
 - **Maps** the profile into clean fields: title, seniority rung, role start, company tenure, past positions with dates, headshot.
-- **Enriches** the company (domain, staff count, HQ) and **classifies** it once, cached, on two separate axes: industry (the market) and business model (Agency, DTC brand, Marketplace, SaaS, Services firm...), plus B2B/B2C.
+- **Enriches** the company (domain, staff count, HQ) and **classifies** it once per company on two separate axes: industry (the market) and business model (Agency, DTC brand, Marketplace, SaaS, Services firm...), plus B2B/B2C.
 - **Detects** moves from stored data only and names them honestly: a dated move in the last 183 days is a "Job change" / "Promotion" / "New role"; an older move after the last conversation is "Moved since you spoke", never news.
 - **Throttles** every RapidAPI call through one token bucket shared by all worker threads, set to the account's 300 requests/minute.
 
@@ -29,8 +29,8 @@ flowchart LR
 1. **Get LinkedIn profile (RapidAPI).** Profiles and company pages come from RapidAPI, several at a time. Every lookup waits its turn under one shared limit of 300 a minute.
 2. **Pick the real current job.** Among the roles with no end date, ordered rules choose one and record **why** it was chosen.
 3. **Read title, seniority + history.** The chosen role becomes clean fields: title, seniority, start date, time at the company, past jobs with dates.
-4. **Find the company.** By its LinkedIn company page, or by the email address's domain only if the names agree (an old email domain must not attach a former employer to a new job).
-5. **Already classified? / Classify the company (Claude).** Claude sorts each company once, from its description, into an industry, a business model and B2B or B2C. The verdict is saved, so the next contact at that company needs no new call. No description and no website means no call and an honest "other".
+4. **Find the company.** By the role's LinkedIn company page (RapidAPI). If that page gives no website, Google is searched for the company's domain (Serper). The demo instead falls back to the email address's domain, and only if the names agree (an old email domain must not attach a former employer to a new job).
+5. **Already classified? / Classify the company (Claude).** Claude Haiku sorts each company once, from its name, website and description, into an industry and a business model; unknown values become "other". The verdict is saved on every contact at that company, so later runs skip it. B2B or B2C is a separate Claude call made during enrichment, and is skipped when there is no description and no website. The demo combines the three into one call, keeps a small cache keyed by company and prompt version, and also skips companies with no description and no website.
 6. **Spot job changes.** Compares the role's start date, the role held at the last conversation, and the email addresses on file. An old email domain alone only marks the address as out of date.
 
 More in [docs/architecture.md](docs/architecture.md).
@@ -38,7 +38,7 @@ More in [docs/architecture.md](docs/architecture.md).
 ## Results in production
 - Fixed the failure that started this: a COO in the role since 2022 had been described as newly promoted because of an email-domain difference. With the role start date deciding, that case produces no signal at all, and the old domain is flagged for an email refresh instead.
 - Industry strings were present on only about 19% of companies, against about 86% for descriptions, so classification reads descriptions. That moved the industry and business-model filters from mostly empty to usable.
-- Change detection runs over the whole roster every night with zero API calls, because it only reads stored fields.
+- Change detection runs over the whole roster at the end of onboarding with zero API calls, because it only reads stored fields. The nightly profile refresh re-checks recent moves as it fetches each profile.
 
 ## Run it in 2 minutes
 ```bash

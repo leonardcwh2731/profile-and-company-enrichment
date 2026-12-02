@@ -22,15 +22,16 @@ hides most of that.
 ## 3. Change detection reads stored data only
 **Choice.** No API calls in `detect_change`. It compares columns that enrichment already
 wrote, including a snapshot of the role at the last interaction.
-**Why.** It can re-run over the whole roster every night at zero cost, and its verdict is
+**Why.** It can re-run over the whole roster at zero cost, and its verdict is
 reproducible.
 **Trade-off.** It is only as fresh as the last profile fetch. The snapshot arm stays quiet
 until the last-touch role has been recorded, by design (no anchor, no claim).
 
 ## 4. Role picking is ordered rules, with an operator pin on top
 **Choice.** Pin, then email-domain match, then incumbent with a "step up" exception, then
-real-job ranking. Side roles are freelance, part-time, self-employed, or titles like board
-member, advisor, investor.
+real-job ranking. In production side roles are freelance, part-time or self-employed by
+employment type; this repo also treats titles like board member, advisor and investor as
+side roles.
 **Why.** Profiles list the newest role first, which is often a side project. Ordered rules
 are easy to explain to an operator and easy to test case by case. When the rules are wrong
 for one person, a human pin fixes it permanently.
@@ -40,13 +41,15 @@ profile). The pin is the escape hatch rather than more rules.
 ## 5. Classification: two axes, description first, cached per company
 **Choice.** Industry (the market) and business model (how they sell) are separate
 verdicts, plus B2B/B2C. The model reads the description; the provider's industry string is
-only a hint. Verdicts are cached per company and prompt version.
+only a hint. Verdicts are saved per company (this repo also keys its cache by prompt
+version).
 **Why.** "Agency" is not a market and "Dental" is not a model, so one mixed list makes
 filters useless. Industry strings were present on about 19% of companies in production,
 descriptions on about 86%. One verdict per company, not per contact, keeps cost flat as the
 roster grows.
-**Trade-off.** An LLM can be wrong. Unknown slugs fall back to "other", thin evidence is
-not sent at all, and a prompt change bumps the cache version so old verdicts are redone.
+**Trade-off.** An LLM can be wrong. Unknown slugs fall back to "other". In this repo thin
+evidence is not sent at all and a prompt change bumps the cache version so old verdicts
+are redone; production skips thin evidence only for the B2B/B2C call.
 
 ## 6. One token bucket shared by every thread
 **Choice.** A thread-safe token bucket wraps the provider. Workers block until a token is

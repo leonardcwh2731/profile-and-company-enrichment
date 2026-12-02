@@ -1,0 +1,110 @@
+{
+  "acme-studio": {
+    "name": "Acme Studio",
+    "universalName": "acme-studio",
+    "website": "https://www.acme-studio.example.com/about",
+    "description": "A video production company and film studio making brand films and commercials for agencies.",
+    "staffCount": 45,
+    "industry": null,
+    "headquarter": {
+      "city": "Cathyville",
+      "country": "US"
+    }
+  },
+  "northwind-skincare": {
+    "name": "Northwind Skincare",
+    "universalName": "northwind-skincare",
+    "website": "https://www.northwind-skincare.example.com/about",
+    "description": "Clean skincare brand that sells its products online and through select retailers.",
+    "staffCount": 320,
+    "industry": "Personal Care",
+    "headquarter": {
+      "city": "Johnstonview",
+      "country": "US"
+    }
+  },
+  "bluefin-software": {
+    "name": "Bluefin Software",
+    "universalName": "bluefin-software",
+    "website": "https://www.bluefin-software.example.com/about",
+    "description": "Subscription software platform for teams that plan field operations.",
+    "staffCount": 180,
+    "industry": null,
+    "headquarter": {
+      "city": "Port Kennethfort",
+      "country": "US"
+    }
+  },
+  "copperleaf-agency": {
+    "name": "Copperleaf Agency",
+    "universalName": "copperleaf-agency",
+    "website": "https://www.copperleaf-agency.example.com/about",
+    "description": "Independent creative agency building campaigns and brand identities.",
+    "staffCount": 60,
+    "industry": null,
+    "headquarter": {
+      "city": "East Glennfurt",
+      "country": "US"
+    }
+  },
+  "harbor-market": {
+    "name": "Harbor Market",
+    "universalName": "harbor-market",
+    "website": "https://www.harbor-market.example.com/about",
+    "description": "Online marketplace that connects local makers with shoppers.",
+    "staffCount": 90,
+    "industry": null,
+    "headquarter": {
+      "city": "Hansonhaven",
+      "country": "US"
+    }
+  },
+  "tidewater-mfg": {
+    "name": "Tidewater Manufacturing",
+    "universalName": "tidewater-mfg",
+    "website": "https://www.tidewater-mfg.example.com/about",
+    "description": "We manufacture custom packaging and sell wholesale to retailers.",
+    "staffCount": 1400,
+    "industry": "Packaging",
+    "headquarter": {
+      "city": "Jamesfort",
+      "country": "US"
+    }
+  },
+  "quill-consulting": {
+    "name": "Quill Consulting",
+    "universalName": "quill-consulting",
+    "website": "https://www.quill-consulting.example.com/about",
+    "description": "Strategy consulting and research firm for consumer brands.",
+    "staffCount": 25,
+    "industry": "Management Consulting",
+    "headquarter": {
+      "city": "Millerfort",
+      "country": "US"
+    }
+  },
+  "fernhill-coffee": {
+    "name": "Fernhill Coffee Co",
+    "universalName": "fernhill-coffee",
+    "website": "https://www.fernhill-coffee.example.com/about",
+    "description": "Specialty coffee roaster that sells beans online to subscribers.",
+    "staffCount": 30,
+    "industry": null,
+    "headquarter": {
+      "city": "Christineton",
+      "country": "US"
+    }
+  },
+  "ridgeway-partners": {
+    "name": "Ridgeway Partners",
+    "universalName": "ridgeway-partners",
+    "website": null,
+    "description": null,
+    "staffCount": 8,
+    "industry": null,
+    "headquarter": {
+      "city": "New Carlos",
+      "country": "US"
+    }
+  }
+}

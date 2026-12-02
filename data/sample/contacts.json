@@ -1,0 +1,100 @@
+[
+  {
+    "id": "c01",
+    "story": "Freelance side project listed first",
+    "name": "Diane Grant",
+    "profile_url": "https://www.linkedin.com/in/demo-person-01",
+    "last_interaction_date": "2020-05-14"
+  },
+  {
+    "id": "c02",
+    "story": "Board seat next to the real job",
+    "name": "Mary Lewis",
+    "profile_url": "https://www.linkedin.com/in/demo-person-02",
+    "last_interaction_date": "2023-09-02"
+  },
+  {
+    "id": "c03",
+    "story": "Two real jobs; the work email decides",
+    "name": "Laura Thompson",
+    "profile_url": "https://www.linkedin.com/in/demo-person-03",
+    "work_email": "laura.thompson@fernhill-coffee.example.com",
+    "last_interaction_date": "2022-11-20"
+  },
+  {
+    "id": "c04",
+    "story": "Operator pinned the role by hand",
+    "name": "Marissa Mckee",
+    "profile_url": "https://www.linkedin.com/in/demo-person-04",
+    "stored_company": "Copperleaf Agency",
+    "stored_title": "Creative Director",
+    "operator_pinned": true,
+    "last_interaction_date": "2024-03-11"
+  },
+  {
+    "id": "c05",
+    "story": "COO since 2022, old email domain on file",
+    "name": "Jeremy Hernandez",
+    "profile_url": "https://www.linkedin.com/in/demo-person-05",
+    "work_email": "jeremy.hernandez@tidewater-mfg.example.com",
+    "last_interaction_date": "2024-06-18"
+  },
+  {
+    "id": "c06",
+    "story": "Joined a new company two months ago",
+    "name": "Jennifer Young",
+    "profile_url": "https://www.linkedin.com/in/demo-person-06",
+    "work_email": "jennifer.young@northwind-skincare.example.com",
+    "last_interaction_date": "2025-04-30"
+  },
+  {
+    "id": "c07",
+    "story": "Promoted; old title never ended on the profile",
+    "name": "Melissa King",
+    "profile_url": "https://www.linkedin.com/in/demo-person-07",
+    "stored_company": "Northwind Skincare",
+    "last_interaction_date": "2025-12-01"
+  },
+  {
+    "id": "c08",
+    "story": "Added a second role at another company",
+    "name": "Damon Garcia",
+    "profile_url": "https://www.linkedin.com/in/demo-person-08",
+    "work_email": "damon.garcia@quill-consulting.example.com",
+    "last_interaction_date": "2025-02-10"
+  },
+  {
+    "id": "c09",
+    "story": "Undated role; title changed since last contact",
+    "name": "Taylor Collins",
+    "profile_url": "https://www.linkedin.com/in/demo-person-09",
+    "work_email": "taylor.collins@acme-studio.example.com",
+    "last_touch_company": "Acme Studio",
+    "last_touch_title": "Senior Producer",
+    "last_interaction_date": "2023-01-15"
+  },
+  {
+    "id": "c10",
+    "story": "Undated role; work email moved to a new domain",
+    "name": "Michelle Hudson",
+    "profile_url": "https://www.linkedin.com/in/demo-person-10",
+    "work_email": "michelle.hudson@copperleaf-agency.example.com",
+    "previous_work_email": "michelle.hudson@harbor-market.example.com",
+    "last_interaction_date": "2024-08-08"
+  },
+  {
+    "id": "c11",
+    "story": "Principal at a firm with no public description",
+    "name": "Barbara Mcintyre",
+    "profile_url": "https://www.linkedin.com/in/demo-person-11",
+    "work_email": "barbara.mcintyre@ridgeway-partners.example.com",
+    "last_interaction_date": "2025-06-01"
+  },
+  {
+    "id": "c12",
+    "story": "Between jobs",
+    "name": "Angela Cowan",
+    "profile_url": "https://www.linkedin.com/in/demo-person-12",
+    "last_interaction_date": "2024-02-02"
+  }
+]

@@ -1,0 +1,4 @@
+title = "profile-and-company-enrichment gitleaks config"
+
+[extend]
+useDefault = true
